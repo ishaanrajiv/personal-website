@@ -60,6 +60,32 @@ projects:
         - "Dark Pages"
         - "Reading Memory"
         - "Private Tab Lock"
+    - name: "Uplight"
+      summary: "A pinball climb for iPhone and iPad, up through a neon city that lights as you play."
+      release: "testflight"
+      description: "A pinball climb for iPhone and iPad. One ball and two flippers take you up through five areas of a dark neon city, from the street to the top, and the city lights up as you play. There are no lives: a missed shot drops you down the table and you climb again from where you land. Charge runs on a meter of seconds that only new ground refills, Blackout puts the rising dark behind you, and a free climb lets you practise any section you've reached. The physics steps 1,200 times a second and the picture is drawn in Metal at 120 frames a second."
+      status: ""
+      type: "iOS Game"
+      technologies: ["Swift", "Metal", "SwiftUI", "AVFoundation"]
+      images:
+        gallery:
+          - "https://res.cloudinary.com/dqxww3j08/image/upload/v1797710204/uplight-01-title.png"
+          - "https://res.cloudinary.com/dqxww3j08/image/upload/v1797710207/uplight-02-undercity.png"
+          - "https://res.cloudinary.com/dqxww3j08/image/upload/v1797710211/uplight-03-market.png"
+          - "https://res.cloudinary.com/dqxww3j08/image/upload/v1797710215/uplight-04-transit.png"
+          - "https://res.cloudinary.com/dqxww3j08/image/upload/v1797710218/uplight-05-spires.png"
+      links:
+        github: ""
+        testflight: "https://testflight.apple.com/join/nsdw4tft"
+      features:
+        - "Charge, Blackout and Free Climb"
+        - "Five Areas"
+        - "No Lives"
+        - "120 fps and HDR"
+        - "Haptics"
+        - "Game Controllers"
+        - "Shot Assist"
+        - "Reactive Music"
     - name: "Tern - Terminal for Coding Agents"
       summary: "A macOS terminal built around coding agents, with sessions that survive quitting the app."
       release: "open_source"
