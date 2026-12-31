@@ -1,10 +1,10 @@
-# Every project carries a `release`, shown as a badge:
+# Every project carries a `release`, shown after its type:
 #   open_source  source is public on GitHub
 #   app_store    released on the App Store
 #   testflight   public beta on TestFlight
 #   wip          still being built, not released
 # `status` is the stage (alpha, beta) where it's worth saying. `summary` is the one line the
-# homepage shows; an open source project sets `home: true` to get a card there too. `note` is the line a project with no links shows instead. A project with no `release` shows no badge.
+# homepage shows; an open source project sets `home: true` to appear there too. `note` is the line a project with no links shows instead. A project with no `release` shows none.
 projects:
   featured:
     - name: "Lyrate - EPUB Reader"
@@ -95,11 +95,11 @@ projects:
       technologies: ["Swift", "AppKit", "Rust", "libghostty", "Metal"]
       images:
         aspect: "landscape"
+        hero: "https://res.cloudinary.com/dqxww3j08/image/upload/v1793560131/Screenshot_2026-11-02_at_12.38.22_AM_cfwstn.png"
         gallery:
           - "https://res.cloudinary.com/dqxww3j08/image/upload/v1793560132/Screenshot_2026-11-02_at_12.36.18_AM_e03gak.png"
           - "https://res.cloudinary.com/dqxww3j08/image/upload/v1793560131/Screenshot_2026-11-02_at_12.36.49_AM_mjxoe0.png"
           - "https://res.cloudinary.com/dqxww3j08/image/upload/v1793560131/Screenshot_2026-11-02_at_12.36.57_AM_xjgh3s.png"
-          - "https://res.cloudinary.com/dqxww3j08/image/upload/v1793560131/Screenshot_2026-11-02_at_12.38.22_AM_cfwstn.png"
       links:
         github: "https://github.com/ishaanrajiv/tern"
       features:

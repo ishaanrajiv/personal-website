@@ -52,7 +52,7 @@ export interface CVData {
   };
 }
 
-/** How far a project has got out into the world. Shown as a badge on every project. */
+/** How far a project has got out into the world. Shown after every project's type. */
 export type Release = 'open_source' | 'app_store' | 'testflight' | 'wip';
 
 export const RELEASE_LABELS: Record<Release, string> = {
@@ -69,15 +69,16 @@ export interface Project {
   description: string;
   // The stage, where it's worth saying: "alpha", "beta".
   status: string;
-  // Left out, the project shows no badge.
+  // Left out, the project shows none.
   release?: Release;
-  // An open source project that also gets a card on the homepage.
+  // An open source project that also appears on the homepage.
   home?: boolean;
   // The line a project with no links shows instead.
   note?: string;
   type: string;
   technologies: string[];
   images?: {
+    // Shown first, and as the picture on the homepage.
     hero?: string;
     gallery?: string[];
     // "landscape" for desktop window captures; phone screenshots (the default) are portrait.

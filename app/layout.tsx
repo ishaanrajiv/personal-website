@@ -5,12 +5,14 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
-// Geist Medium for the wordmark and the name, as in the shared design language (SIL OFL).
+// Geist for everything on the page, as in the shared design language (SIL OFL, app/fonts/Geist-OFL.txt).
 const geist = localFont({
-  src: "./fonts/Geist-Medium.ttf",
-  weight: "500",
+  src: "./fonts/Geist-Variable.woff2",
+  weight: "100 900",
   variable: "--font-geist",
   display: "swap",
+  // Sizes the fallback to match, so the text doesn't move when Geist arrives.
+  adjustFontFallback: "Arial",
 });
 
 export const metadata: Metadata = {
@@ -21,7 +23,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F2EDED" },
+    { media: "(prefers-color-scheme: light)", color: "#FCFBF9" },
     { media: "(prefers-color-scheme: dark)", color: "#080808" },
   ],
 };
