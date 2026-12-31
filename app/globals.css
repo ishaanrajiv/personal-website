@@ -4,59 +4,94 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
-  Design tokens from the shared design language, as on lyrate.ishaanrajiv.com. Text is the
-  platform label colour (black / white). Grounds are Light paper #F2EDED and Night #080808.
-  "Lit" (navy / cream) fills only the primary button, the selected nav item and the mark's
-  pieces. The accent is Sky: #1E71A7 on light, #7DBEE8 on dark, for links, focus rings and
-  selection. Values are RGB triplets so the colours below can take Tailwind opacity modifiers.
+  Values from the shared design language, version 2027-01-01, under this site's own names.
+  Nearly everything sits straight on `paper`, held together by `line` and space. `raised`
+  with `lift` is for a button that isn't the next action, `lit` for the one that is.
 */
 :root {
-  --paper: 242 237 237;
-  --paper-raised: 234 228 227;
-  --ink: 0 0 0;
-  --lit: 35 40 56;
-  --on-lit: 243 235 221;
-  --accent: 30 113 167;
+  --paper: #fcfbf9;
+  --raised: #ffffff;
+  --field: #f1eee8;
+  --line: #e6e3dd;
+  --lift: 0 0 0 1px rgba(55, 38, 8, 0.08), 0 1px 2px rgba(55, 38, 8, 0.07), 0 6px 16px -8px rgba(55, 38, 8, 0.14);
 
-  /* The "ir" mark: its dot on a page, then on the icon tile (3:1 on each ground). */
+  --ink: #000000;
+  --muted: #59575c;
+  --hover: rgba(30, 28, 24, 0.045);
+  --press: rgba(30, 28, 24, 0.075);
+
+  --lit: #232838;
+  --on-lit: #faf8f4;
+  /* Sky, dark enough to read as text; and the brighter shade for the mark's dot. */
+  --accent: #1e71a7;
   --mark-dot: #2690d4;
-  --icon-dot: #258dd0;
-  --icon-tile-top: #e6ecee;
-  --icon-tile-bottom: #e6ecee;
-  --icon-hairline: 0 0 0;
+
+  /* Heights follow the main pointer, not the width: these are for a mouse. */
+  --button: 36px;
+  --control: 32px;
+  --target: 28px;
 
   color-scheme: light;
 }
 
 .dark {
-  --paper: 8 8 8;
-  --paper-raised: 22 22 22;
-  --ink: 255 255 255;
-  --lit: 243 235 221;
-  --on-lit: 12 14 21;
-  --accent: 125 190 232;
+  --paper: #080808;
+  --raised: #1f1e1d;
+  --field: #1c1b1a;
+  --line: #272624;
+  --lift: none;
 
+  --ink: #ffffff;
+  --muted: rgba(235, 235, 245, 0.6);
+  --hover: rgba(255, 255, 255, 0.05);
+  --press: rgba(255, 255, 255, 0.1);
+
+  --lit: #f3ebdd;
+  --on-lit: #0c0e15;
+  --accent: #7dbee8;
   --mark-dot: #7dbee8;
-  --icon-dot: #7dbee8;
-  --icon-tile-top: #1c1a17;
-  --icon-tile-bottom: #0b0a09;
-  --icon-hairline: 255 255 255;
 
   color-scheme: dark;
 }
 
-@theme inline {
-  --color-paper: rgb(var(--paper));
-  --color-paper-raised: rgb(var(--paper-raised));
-  --color-ink: rgb(var(--ink));
-  --color-lit: rgb(var(--lit));
-  --color-on-lit: rgb(var(--on-lit));
-  --color-accent: rgb(var(--accent));
+@media (pointer: coarse) {
+  :root {
+    --button: 44px;
+    --control: 44px;
+    --target: 44px;
+  }
+}
 
-  --font-sans: -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  --font-wordmark: var(--font-geist), sans-serif;
+@theme inline {
+  --color-paper: var(--paper);
+  --color-raised: var(--raised);
+  --color-field: var(--field);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-hover: var(--hover);
+  --color-press: var(--press);
+  --color-lit: var(--lit);
+  --color-on-lit: var(--on-lit);
+  --color-accent: var(--accent);
+
+  --font-sans: var(--font-geist), -apple-system, system-ui, sans-serif;
+
+  --radius-control: 8px;
+  --radius-group: 12px;
+
+  --text-footnote: 0.8125rem;
+  --text-working: 0.875rem;
+  --text-subheadline: 0.9375rem;
+  --text-callout: 1rem;
+  --text-body: 1.0625rem;
+  --text-title-3: 1.25rem;
+  --text-title-2: 1.375rem;
+  --text-title-1: 1.75rem;
 
   --container-page: 72rem;
+  /* A column of running text. */
+  --container-text: 42.5rem;
 }
 
 @layer base {
@@ -67,142 +102,229 @@
   }
 
   body {
-    @apply bg-paper font-sans text-ink antialiased;
-    font-feature-settings: "kern", "liga";
+    @apply bg-paper font-sans text-body text-ink antialiased;
+    line-height: 1.65;
   }
 
   ::selection {
-    background: rgb(var(--accent) / 0.25);
+    background: color-mix(in srgb, var(--accent) 25%, transparent);
+  }
+
+  /* A window capture's shadow may run past the edge of a narrow screen; the page mustn't scroll to it. */
+  main {
+    overflow-x: clip;
   }
 
   a,
   button {
     -webkit-tap-highlight-color: transparent;
+    /* Set here so the focus ring doesn't fade in from the text colour. */
+    outline-color: var(--accent);
   }
 
   :focus-visible {
-    outline: 2px solid rgb(var(--accent));
-    outline-offset: 3px;
-    border-radius: 6px;
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
   }
 }
 
 @layer components {
-  .label {
-    @apply text-[0.75rem] font-semibold tracking-[0.08em] text-ink/50 uppercase;
-  }
-
-  .display {
-    @apply font-bold tracking-[-0.035em];
-    line-height: 1.02;
+  /* A page's title. */
+  .title {
+    @apply text-[2rem] font-semibold tracking-[-0.03em] sm:text-[2.5rem];
+    line-height: 1.1;
     text-wrap: balance;
   }
 
+  /* A section's heading. */
+  .heading {
+    @apply text-title-2 font-semibold tracking-[-0.02em];
+    line-height: 1.3;
+  }
+
+  /* The opening lines of a page. */
   .lede {
-    @apply text-[1.0625rem] leading-relaxed text-ink/65 sm:text-lg;
+    @apply max-w-text text-[1.125rem] sm:text-title-3;
+    line-height: 1.5;
     text-wrap: pretty;
   }
 
   .body-copy {
-    @apply text-[0.9375rem] leading-relaxed text-ink/60;
+    @apply max-w-text;
+    text-wrap: pretty;
+  }
+
+  /* A secondary line: a type, a date, a list of technologies. */
+  .meta {
+    @apply text-working text-muted;
+    line-height: 1.5;
+  }
+
+  .button-primary,
+  .button-quiet {
+    @apply inline-flex items-center justify-center rounded-control px-4 text-subheadline font-semibold transition-colors duration-150;
+    height: var(--button);
+    line-height: 1;
   }
 
   .button-primary {
-    @apply inline-flex h-12 items-center justify-center gap-2 rounded-full bg-lit px-6 text-[0.9375rem] font-semibold text-on-lit transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98];
+    @apply bg-lit text-on-lit;
+
+    &:active {
+      background: color-mix(in srgb, var(--lit) 82%, var(--paper));
+    }
+
+    @media (hover: hover) {
+      &:hover:not(:active) {
+        background: color-mix(in srgb, var(--lit) 90%, var(--paper));
+      }
+    }
   }
 
   .button-quiet {
-    @apply inline-flex h-12 items-center justify-center gap-2 rounded-full bg-ink/[0.07] px-6 text-[0.9375rem] font-semibold text-ink transition-colors duration-200 hover:bg-ink/[0.11];
+    @apply bg-raised text-ink;
+    box-shadow: var(--lift);
+
+    &:active {
+      background: color-mix(in srgb, var(--raised) 90%, var(--ink));
+    }
+
+    @media (hover: hover) {
+      &:hover:not(:active) {
+        background: color-mix(in srgb, var(--raised) 95%, var(--ink));
+      }
+    }
+  }
+
+  .icon-button {
+    @apply grid place-items-center rounded-control text-muted transition-colors hover:bg-hover hover:text-ink active:bg-press;
+    width: var(--control);
+    height: var(--control);
   }
 
   .text-link {
-    @apply inline-flex items-center gap-1.5 rounded-sm font-semibold text-accent underline decoration-accent/45 underline-offset-4 transition-colors hover:decoration-accent;
+    @apply inline-flex items-center gap-1 rounded-sm font-medium text-accent underline decoration-accent/40 underline-offset-4 transition-colors hover:decoration-accent;
+    min-height: var(--target);
   }
 
-  .chip {
-    @apply inline-flex items-center rounded-full bg-ink/[0.07] px-3 py-1 text-[0.8125rem] font-medium text-ink/75;
-  }
-
-  /* A project's release badge: an outlined chip, so it reads apart from the filled feature chips. */
-  .badge {
-    @apply inline-flex items-center rounded-full border border-ink/25 px-2.5 py-0.5 text-[0.75rem] font-semibold text-ink/70;
+  /* A link that stays out of the way: the footer, and the addresses under the name. */
+  .quiet-link {
+    @apply inline-flex items-center gap-1.5 rounded-sm text-muted transition-colors hover:text-ink;
+    min-height: var(--target);
   }
 
   .rule {
-    @apply border-ink/[0.12];
+    @apply border-line;
+  }
+
+  /* Short items in one run of text, each followed by a dot so no line starts with one. */
+  .dot-list {
+    @apply flex flex-wrap;
+
+    > li:not(:last-child)::after {
+      content: "·";
+      margin-inline: 0.4em;
+    }
   }
 }
 
-/* Sections rise in as they scroll into view where the browser supports scroll timelines. */
+/* Sections settle in as they scroll into view where the browser supports scroll timelines. */
 @supports (animation-timeline: view()) {
   .rise {
     animation: rise linear both;
     animation-timeline: view();
-    animation-range: entry 0% entry 40%;
+    animation-range: entry 0% entry 5rem;
   }
 
   @keyframes rise {
     from {
       opacity: 0;
-      transform: translateY(2rem);
+      transform: translateY(0.75rem);
     }
   }
 }
 
-/* Screenshot strip on the projects page. */
-.shot-strip {
-  display: flex;
-  gap: 1rem;
-  overflow-x: auto;
-  padding-bottom: 0.75rem;
-  align-items: flex-start;
-  scrollbar-width: thin;
-}
-
-.shot-strip__item {
+/*
+  A phone screenshot, cropped to the app: 5% off the top for the status bar, 1.5% off the bottom
+  and 2% off each side, which also loses the black corners some captures carry. The hairline
+  drawn above it keeps an edge against the page.
+*/
+.shot {
   position: relative;
-  flex: none;
+  aspect-ratio: 0.473;
   overflow: hidden;
-  border-radius: 1.25rem;
-  background: rgb(var(--paper-raised));
+  border-radius: 12px;
+  background: var(--field);
 }
 
-/* Hairline drawn above the image, so light screenshots keep an edge against the page. */
-.shot-strip__item::after {
+.shot::after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  box-shadow: inset 0 0 0 1px rgb(var(--ink) / 0.12);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 12%, transparent);
   pointer-events: none;
 }
 
-.shot-strip__image {
+.shot img {
   display: block;
-  width: auto;
+  width: calc(100% / 0.96);
   max-width: none;
-  height: clamp(16rem, 52vw, 26rem);
-  object-fit: contain;
-}
-
-/* Desktop window captures carry their own rounded corners and transparent shadow, so show them unframed. */
-.shot-strip--landscape {
-  gap: 0.5rem;
-}
-
-.shot-strip--landscape .shot-strip__item {
-  overflow: visible;
-  border-radius: 0;
-  background: transparent;
-}
-
-.shot-strip--landscape .shot-strip__item::after {
-  content: none;
-}
-
-.shot-strip--landscape .shot-strip__image {
-  width: min(85vw, 44rem);
   height: auto;
+  translate: -2% -5%;
+}
+
+/*
+  A desktop window capture carries its own corners and a transparent shadow, 3.45% of the
+  picture on each side. Pull it out by that much, so the window itself meets the column's edge.
+*/
+.shot-window {
+  width: 107.4%;
+  max-width: none;
+  height: auto;
+  margin-inline: -3.7%;
+}
+
+/*
+  Screenshots on the projects page. A set of phone screens shares the column's width; where
+  there isn't room the strip scrolls, and runs to the edge of a phone.
+*/
+.shot-strip {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  align-items: flex-start;
+  scrollbar-width: thin;
+  margin-inline: calc(var(--gutter) * -1);
+  padding-inline: var(--gutter);
+  scroll-padding-inline: var(--gutter);
+  --gutter: 1rem;
+}
+
+.shot-strip > * {
+  flex: 1 0 9rem;
+  max-width: 12rem;
+}
+
+@media (width >= 40rem) {
+  .shot-strip {
+    --gutter: 0rem;
+  }
+}
+
+/* Windows are shown unframed, and the strip starts early by the width of their shadow. */
+.shot-strip--landscape {
+  --window: min(88vw, 42rem);
+  --shadow: calc(var(--window) * 0.0345);
+  gap: 0;
+  margin-inline: calc(var(--shadow) * -1) calc(var(--gutter) * -1);
+  padding-inline: 0;
+}
+
+.shot-strip--landscape > * {
+  flex: none;
+  width: var(--window);
+  max-width: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

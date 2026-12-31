@@ -41,12 +41,12 @@ class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoundarySta
 
       return (
         <div className="flex min-h-screen items-center justify-center px-4 sm:px-6">
-          <div className="max-w-[42rem] text-center">
-            <h1 className="display text-[2.5rem] sm:text-[3.5rem]">Something went wrong.</h1>
-            <p className="lede mx-auto mt-5 max-w-[30rem]">
+          <div className="max-w-[42rem]">
+            <h1 className="title">Something went wrong.</h1>
+            <p className="lede mt-4">
               Something unexpected happened. Please try refreshing the page.
             </p>
-            <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <div className="mt-8 flex flex-wrap gap-3">
               <button type="button" onClick={this.resetError} className="button-primary">
                 Try again
               </button>
@@ -55,11 +55,11 @@ class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoundarySta
               </button>
             </div>
             {this.state.error && (
-              <details className="mt-10 text-left">
-                <summary className="cursor-pointer text-sm font-semibold text-ink/55 transition-colors hover:text-ink">
+              <details className="mt-10">
+                <summary className="cursor-pointer text-working font-medium text-muted transition-colors hover:text-ink">
                   Show error details
                 </summary>
-                <pre className="mt-4 overflow-auto rounded-2xl bg-paper-raised p-4 text-sm text-ink/70 ring-1 ring-ink/[0.08]">
+                <pre className="mt-4 overflow-auto rounded-group bg-field p-4 text-working">
                   {this.state.error.message}
                   {this.state.error.stack && (
                     <>

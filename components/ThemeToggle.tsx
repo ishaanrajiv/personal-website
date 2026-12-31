@@ -19,7 +19,7 @@ export default function ThemeToggle() {
       onClick={() => setTheme(isDark ? 'light' : 'dark')}
       aria-label={label}
       title={label}
-      className="grid h-10 w-10 place-items-center rounded-full text-ink/70 transition-colors hover:bg-ink/[0.07] hover:text-ink"
+      className="icon-button"
     >
       {/* Half-filled circle: the filled side follows the current theme. */}
       <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">

@@ -8,9 +8,11 @@ export const NAVY = '#232838';
 export const CREAM = '#F3EBDD';
 export const SKY = '#7DBEE8';
 export const SKY_ON_PAPER = '#2690D4';
-export const PAPER = '#F2EDED';
+export const PAPER = '#FCFBF9';
+export const MUTED = '#59575C';
 export const NIGHT_TILE = ['#1C1A17', '#0B0A09'] as const;
 
+/** A static cut, because the image renderer can't read the pages' variable woff2. */
 export function loadGeist() {
   return readFile(join(process.cwd(), 'app/fonts/Geist-Medium.ttf'));
 }

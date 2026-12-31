@@ -11,12 +11,12 @@ interface ContentErrorFallbackProps {
 
 function ContentErrorFallback({ error, resetError }: ContentErrorFallbackProps): React.JSX.Element {
   return (
-    <div className="mx-auto max-w-[42rem] px-4 py-24 text-center sm:px-6">
-      <h1 className="display text-[2.25rem] sm:text-[3rem]">Something went wrong.</h1>
-      <p className="lede mx-auto mt-5 max-w-[30rem]">
+    <div className="mx-auto max-w-[42rem] px-4 py-24 sm:px-6">
+      <h1 className="title">Something went wrong.</h1>
+      <p className="lede mt-4">
         There was an error loading this content. This might be a temporary issue.
       </p>
-      <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+      <div className="mt-8 flex flex-wrap gap-3">
         <button type="button" onClick={resetError} className="button-primary">
           Try again
         </button>
@@ -25,11 +25,11 @@ function ContentErrorFallback({ error, resetError }: ContentErrorFallbackProps):
         </Link>
       </div>
       {process.env.NODE_ENV === 'development' && error && (
-        <details className="mt-10 text-left">
-          <summary className="cursor-pointer text-sm font-semibold text-ink/55 transition-colors hover:text-ink">
+        <details className="mt-10">
+          <summary className="cursor-pointer text-working font-medium text-muted transition-colors hover:text-ink">
             Show error details (development only)
           </summary>
-          <pre className="mt-4 overflow-auto rounded-2xl bg-paper-raised p-4 text-sm text-ink/70 ring-1 ring-ink/[0.08]">
+          <pre className="mt-4 overflow-auto rounded-group bg-field p-4 text-working">
             {error.message}
           </pre>
         </details>

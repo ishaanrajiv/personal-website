@@ -39,9 +39,9 @@ export default function Navigation(): React.JSX.Element {
   const close = () => setIsOpen(false);
 
   return (
-    <header className="sticky top-0 z-40 bg-paper/80 backdrop-blur-xl supports-[backdrop-filter]:bg-paper/70">
-      <nav className="mx-auto flex h-16 max-w-page items-center justify-between gap-4 px-4 sm:px-6">
-        <Link href="/" onClick={close} className="flex items-center gap-1.5 rounded-md" aria-label="Ishaan Rajiv, home">
+    <header className="sticky top-0 z-40 border-b rule bg-paper">
+      <nav className="mx-auto flex h-14 max-w-page items-center justify-between gap-4 px-4 sm:px-6">
+        <Link href="/" onClick={close} className="flex min-h-(--target) items-center gap-1.5 rounded-sm" aria-label="Ishaan Rajiv, home">
           <Mark className="h-[1.125rem] w-[1.125rem]" />
           <Wordmark className="text-[1.25rem] leading-none" />
         </Link>
@@ -56,8 +56,8 @@ export default function Navigation(): React.JSX.Element {
                   <Link
                     href={item.path}
                     aria-current={active ? 'page' : undefined}
-                    className={`rounded-full px-3 py-2 text-[0.9375rem] transition-colors ${
-                      active ? 'bg-lit text-on-lit' : 'text-ink/65 hover:text-ink'
+                    className={`flex h-(--control) items-center rounded-control px-3 text-subheadline transition-colors ${
+                      active ? 'bg-press font-semibold text-ink' : 'text-muted hover:bg-hover hover:text-ink'
                     }`}
                   >
                     {item.label}
@@ -71,7 +71,7 @@ export default function Navigation(): React.JSX.Element {
 
           <button
             type="button"
-            className="grid h-10 w-10 place-items-center rounded-full text-ink/70 transition-colors hover:bg-ink/[0.07] hover:text-ink md:hidden"
+            className="icon-button md:hidden"
             onClick={() => setIsOpen((current) => !current)}
             aria-expanded={isOpen}
             aria-controls="mobile-menu"
@@ -87,18 +87,18 @@ export default function Navigation(): React.JSX.Element {
         hidden={!isOpen}
         className="absolute inset-x-0 top-full border-b rule bg-paper md:hidden"
       >
-        <ul className="mx-auto max-w-page px-4 pb-6 pt-2 sm:px-6">
+        <ul className="mx-auto max-w-page px-1 py-2 sm:px-3">
           {NAV_ITEMS.map((item) => {
             const active = isActivePath(pathname, item.path);
 
             return (
-              <li key={item.path} className="border-b rule last:border-b-0">
+              <li key={item.path}>
                 <Link
                   href={item.path}
                   onClick={close}
                   aria-current={active ? 'page' : undefined}
-                  className={`block py-4 text-[1.5rem] font-semibold tracking-[-0.025em] transition-colors ${
-                    active ? 'text-ink' : 'text-ink/55 hover:text-ink'
+                  className={`flex h-12 items-center rounded-control px-3 transition-colors ${
+                    active ? 'bg-press font-semibold text-ink' : 'text-muted hover:bg-hover hover:text-ink'
                   }`}
                 >
                   {item.label}

@@ -8,28 +8,28 @@ export default function SiteFooter() {
   const { site } = getSiteConfig();
 
   return (
-    <footer className="border-t rule">
-      <div className="mx-auto flex max-w-page flex-col gap-6 px-4 py-8 text-sm text-ink/60 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
-        <Link href="/" className="flex items-center gap-1.5 text-ink" aria-label="Ishaan Rajiv, home">
+    <footer className="mt-20 border-t rule sm:mt-24">
+      <div className="mx-auto flex max-w-page flex-col gap-4 px-4 py-8 text-working text-muted sm:px-6 lg:flex-row lg:items-center lg:justify-between">
+        <Link href="/" className="flex min-h-(--target) items-center gap-1.5 self-start rounded-sm text-ink lg:self-auto" aria-label="Ishaan Rajiv, home">
           <Mark className="h-4 w-4" />
           <Wordmark className="text-lg leading-none" />
         </Link>
 
-        <ul className="flex flex-wrap gap-x-6 gap-y-2">
+        <ul className="flex flex-wrap gap-x-6">
           {NAV_ITEMS.map((item) => (
             <li key={item.path}>
-              <Link href={item.path} className="transition-colors hover:text-ink">
+              <Link href={item.path} className="quiet-link">
                 {item.label}
               </Link>
             </li>
           ))}
           <li>
-            <a href={site.contact.github} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-ink">
+            <a href={site.contact.github} target="_blank" rel="noopener noreferrer" className="quiet-link">
               GitHub
             </a>
           </li>
           <li>
-            <a href={site.contact.linkedin} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-ink">
+            <a href={site.contact.linkedin} target="_blank" rel="noopener noreferrer" className="quiet-link">
               LinkedIn
             </a>
           </li>

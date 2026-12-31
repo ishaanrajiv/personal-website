@@ -6,16 +6,16 @@ A modern personal website built with Next.js 15, styled in the same design langu
 
 - **Framework**: Next.js 15 with App Router
 - **Frontend**: React 19 with TypeScript 5
-- **Styling**: Tailwind CSS 4 with paper, ink, lit and accent colour tokens, light and dark themes via next-themes
+- **Styling**: Tailwind CSS 4 with the design language's colours, sizes and corners as tokens, light and dark themes via next-themes
 - **Package Manager**: Bun
-- **Fonts**: System UI for text, Geist Medium for the wordmark
+- **Fonts**: Geist, self-hosted (SIL Open Font License, `app/fonts/Geist-OFL.txt`)
 - **Build Tool**: Turbopack (development)
 - **Content**: YAML content management
 
 ## Features
 
 - **Design**: A shared design language (label-colour text, a Sky accent, the "ir" mark), with a theme toggle that follows the system by default
-- **Projects**: Every project carries a release badge: open source, App Store, TestFlight beta or WIP
+- **Projects**: Every project says how far it has got: open source, App Store, TestFlight beta or WIP
 - **Content Management**: YAML-based system for easy updates
 - **Responsive**: Mobile-first design with Tailwind breakpoints
 
@@ -55,6 +55,7 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 │   ├── globals.css     # Global styles and Tailwind directives
 │   ├── icon.svg        # Site icon
 │   ├── layout.tsx      # Root layout with fonts and metadata
+│   ├── not-found.tsx   # 404 page
 │   └── page.tsx        # Home page
 ├── components/         # Reusable React components
 │   ├── ContentErrorBoundary.tsx
@@ -79,16 +80,16 @@ The site's content is YAML in `/content/`:
 
 ### Projects
 
-`projects.yaml` has four groups: `featured` (the apps), `wip` (not released yet), `open_source` (libraries and tools) and `web` (small things in a browser). A project's `release` is shown as a badge; leave it out for no badge:
+`projects.yaml` has four groups: `featured` (the apps), `wip` (not released yet), `open_source` (libraries and tools) and `web` (small things in a browser). A project's `release` is shown after its type; leave it out to show none:
 
-| `release` | Badge | Means |
+| `release` | Shown as | Means |
 | --- | --- | --- |
 | `open_source` | Open source | Source is public on GitHub |
 | `app_store` | App Store | Released on the App Store |
 | `testflight` | TestFlight beta | Public beta on TestFlight |
 | `wip` | WIP | Still being built, not released |
 
-`summary` is the one line the homepage shows; the homepage has a card for every `featured` and `wip` project, and for an `open_source` one that sets `home: true`. `note` is the line a project with no links shows instead. `status` is the stage (`alpha`, `beta`) where it's worth saying.
+`summary` is the one line the homepage shows; the homepage has every `featured` and `wip` project, and any `open_source` one that sets `home: true`. Those with screenshots lead with them (`images.hero`, then `images.gallery`), and the rest are rows. `note` is the line a project with no links shows instead. `status` is the stage (`alpha`, `beta`) where it's worth saying.
 
 The blog is off the site for now; `/blog` addresses redirect home (`next.config.ts`).
 
